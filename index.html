@@ -1011,7 +1011,7 @@
       target.src = src.replace(/(\.[a-zA-Z0-9]+)$/, nextExt);
     }, true);
 
-    // Repassa automaticamente todas as UTMs e dispara InitiateCheckout do Pixel Meta
+    // Repassa automaticamente todas as UTMs para os links do checkout
     (function attachUtmsToCheckouts() {
       const currentParams = new URLSearchParams(window.location.search);
       document.querySelectorAll('a[data-checkout]').forEach((btn) => {
@@ -1029,18 +1029,7 @@
         } catch (e) {
           btn.href = baseUrl;
         }
-
-        btn.addEventListener('click', () => {
-          const planName = btn.getAttribute('data-plan') || 'Pack Natal em Familia';
-          const planPrice = parseFloat(btn.getAttribute('data-price') || '10.00');
-          if (typeof fbq === 'function') {
-            fbq('track', 'InitiateCheckout', {
-              content_name: planName,
-              currency: 'BRL',
-              value: planPrice
-            });
-          }
-        });
+        // InitiateCheckout removido daqui: a Cakto ja envia o evento ao abrir o checkout
       });
     })();
 
