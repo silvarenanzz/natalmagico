@@ -68,6 +68,14 @@
   <!-- End Meta Pixel Code -->
 
   <style>
+    html, body {
+      max-width: 100%;
+      overscroll-behavior-x: none;
+    }
+    body { overflow-x: hidden; }
+    @supports (overflow: clip) {
+      html, body { overflow-x: clip; }
+    }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #961218;
@@ -128,15 +136,15 @@
     }
   </style>
 </head>
-<body class="overflow-x-hidden antialiased selection:bg-amber-400 selection:text-red-950">
+<body class="antialiased selection:bg-amber-400 selection:text-red-950">
 
   <!-- BARRA SUPERIOR FIXA -->
   <div class="sticky top-0 z-50 border-b border-red-400/25 bg-brand-darker text-white shadow-card">
-    <div class="flex h-12 items-center justify-center gap-2 whitespace-nowrap px-3 text-xs font-extrabold uppercase tracking-wider sm:gap-3 sm:text-sm">
-      <span aria-hidden="true">🎄</span>
+    <div class="flex h-12 items-center justify-center gap-1.5 whitespace-nowrap px-2 text-[11px] font-extrabold uppercase tracking-normal sm:gap-3 sm:px-3 sm:text-sm sm:tracking-wider">
+      <span aria-hidden="true" class="hidden sm:inline">🎄</span>
       <span>Oferta relâmpago com 66% OFF expira em</span>
       <span id="top-timer" class="rounded-lg bg-amber-400 px-2.5 py-0.5 font-display text-sm font-extrabold tabular-nums text-red-950 shadow-sm sm:text-base">25:00</span>
-      <span aria-hidden="true">✨</span>
+      <span aria-hidden="true" class="hidden sm:inline">✨</span>
     </div>
   </div>
 
@@ -558,7 +566,7 @@
   </section>
 
   <!-- SEÇÃO DE OFERTA -->
-  <section id="oferta" class="scroll-mt-12 border-y border-white/15 bg-gradient-red py-20 text-white">
+  <section id="oferta" class="scroll-mt-12 border-y border-white/15 bg-gradient-red py-14 text-white md:py-20">
     <div class="mx-auto w-full max-w-4xl px-5">
       <div class="flex justify-center">
         <span id="offer-timer" class="rounded-xl border border-amber-300/40 bg-brand-darker px-6 py-2 font-display text-2xl font-extrabold tabular-nums text-amber-300 shadow-card">25:00</span>
@@ -571,11 +579,11 @@
         Acesso vitalício • Pagamento único • Entrega imediata no e-mail
       </p>
 
-      <div class="mt-10 grid gap-10 md:grid-cols-2 md:items-stretch md:gap-6">
+      <div class="mt-8 grid gap-8 md:mt-10 md:grid-cols-2 md:items-stretch md:gap-6">
         <!-- PLANO 1: PACOTE BÁSICO -->
-        <div class="flex flex-col rounded-[1.75rem] border-[5px] border-white/30 bg-brand-card p-6 text-white shadow-plan md:p-8">
-          <h3 class="text-center font-display text-3xl font-extrabold uppercase text-white">Pacote Básico</h3>
-          <ul class="mt-6 space-y-3 text-[0.98rem] text-white">
+        <div class="flex flex-col rounded-[1.75rem] border-[5px] border-white/30 bg-brand-card px-5 py-5 text-white shadow-plan md:p-8">
+          <h3 class="text-center font-display text-2xl font-extrabold uppercase text-white md:text-3xl">Pacote Básico</h3>
+          <ul class="mt-4 space-y-2 text-[0.92rem] text-white md:mt-6 md:space-y-3 md:text-[0.98rem]">
             <li class="flex gap-2.5">
               <svg class="mt-0.5 size-5 shrink-0 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></svg>
               <span><strong>15 moldes de Natal</strong></span>
@@ -598,14 +606,14 @@
             </li>
           </ul>
 
-          <div class="mt-auto pt-8 text-center">
-            <p class="font-display text-xl font-bold text-white/65 line-through">de R$ 27,00</p>
-            <span class="mt-2 inline-block rounded-lg bg-amber-400 px-4 py-1 font-display text-xs font-extrabold uppercase text-red-950">63% de desconto</span>
-            <p class="mt-3 font-display text-5xl font-extrabold text-emerald-300">R$ 10,00</p>
+          <div class="mt-auto pt-5 text-center md:pt-8">
+            <p class="font-display text-lg font-bold leading-tight text-white/65 line-through md:text-xl">de R$ 27,00</p>
+            <span class="mt-1.5 inline-block rounded-lg bg-amber-400 px-4 py-1 font-display text-xs font-extrabold uppercase text-red-950 md:mt-2">63% de desconto</span>
+            <p class="mt-2 font-display text-4xl font-extrabold leading-tight text-emerald-300 md:mt-3 md:text-5xl">R$ 10,00</p>
           </div>
 
-          <div class="mt-6 flex justify-center">
-            <button type="button" id="btn-pacote-basico" class="btn-3d inline-flex min-h-16 w-full cursor-pointer items-center justify-center rounded-2xl px-6 py-4 text-center font-display text-lg font-extrabold uppercase tracking-wide text-white shadow-cta">
+          <div class="mt-4 flex justify-center md:mt-6">
+            <button type="button" id="btn-pacote-basico" class="btn-3d inline-flex min-h-14 w-full cursor-pointer items-center justify-center rounded-2xl px-6 py-3 text-center font-display text-base font-extrabold uppercase tracking-wide text-white shadow-cta md:min-h-16 md:py-4 md:text-lg">
               Escolher pacote básico
             </button>
           </div>
